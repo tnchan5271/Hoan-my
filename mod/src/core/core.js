@@ -6,6 +6,7 @@ import { getRun } from './game.js';
 import { createModuleRegistry } from './module-registry.js';
 import { createPerformanceMeter } from './performance.js';
 import { createProcessingGuard } from './processing-guard.js';
+import { createRuntimeSubscription } from './runtime-subscription.js';
 
 function errorMessage(error) {
   return error instanceof Error ? error.message : String(error);
@@ -17,13 +18,41 @@ export function createCore(tuTien) {
   const processingGuard = createProcessingGuard();
   const entities = createEntityLifecycle();
   const clock = createClock({ processingGuard });
+  const events = createRuntimeSubscription(
+    tuTien,
+    () => { syncTime(); },
+    { onError: (error) => errorLog.capture(error, { action: 'runtime.event' }) },
+  );
   const modules = createModuleRegistry();
 
   modules.register({ id: 'entity-lifecycle', destroy: () => entities.reset() });
   modules.register({ id: 'clock', destroy: () => clock.reset() });
   modules.register({ id: 'processing-guard', destroy: () => processingGuard.clear() });
+  modules.register({
+    id: 'events',
+    boot: () => {
+      const result = events.start();
+      if (!result.ok && result.supported) {
+        errorLog.capture(new Error(result.error), { action: 'events.start' });
+      }
+    },
+    destroy: () => events.stop(),
+  });
   const moduleStart = modules.start();
   if (!moduleStart.ok) throw new Error(`Core module start failed: ${JSON.stringify(moduleStart.results)}`);
+
+  function syncTime() {
+    return performanceMeter.measure('core.time_sync', () => {
+      try {
+        const run = getRun(tuTien);
+        if (!run) return { ok: false, read_only: true, error: 'Chưa vào kiếp chơi' };
+        return clock.sync(run);
+      } catch (error) {
+        errorLog.capture(error, { action: 'core.time_sync' });
+        return { ok: false, read_only: true, error: errorMessage(error) };
+      }
+    });
+  }
 
   function sync() {
     return performanceMeter.measure('core.sync', () => {
@@ -55,6 +84,7 @@ export function createCore(tuTien) {
       modules: modules.list(),
       entities: entities.getState(),
       clock: clock.getState(),
+      events: events.status(),
       error_log: errorLog.list(),
       error_stats: errorLog.stats(),
       performance: performanceMeter.list(),
@@ -81,6 +111,7 @@ export function createCore(tuTien) {
 
   return {
     sync,
+    syncTime,
     report,
     reset,
     destroy,

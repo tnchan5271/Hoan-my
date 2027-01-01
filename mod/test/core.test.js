@@ -242,7 +242,7 @@ test('core sync is read-only, duplicate-safe and resettable', () => {
   assert.equal(second.clock.processed, false);
   assert.equal(JSON.stringify(run), before);
   const report = core.report();
-  assert.equal(report.modules.length, 3);
+  assert.equal(report.modules.length, 4);
   assert.equal(report.performance['core.sync'].count, 2);
   assert.equal(report.processing_guard.tracked, 1);
   core.reset();
