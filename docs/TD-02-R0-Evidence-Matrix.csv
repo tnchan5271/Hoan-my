@@ -1,0 +1,23 @@
+id,area,status,evidence_ref,notes
+R0-01,game version,U,,Chưa có game version/build
+R0-02,mod environment,U,,Chưa có framework và loader evidence
+R0-03,game lifecycle,U,,Chưa có runtime lifecycle log
+R0-04,NPC identity,U,,Chưa có bằng chứng định danh ổn định
+R0-05,player identity,U,,Chưa có cách nhận diện nhân vật người chơi
+R0-06,sect data,U,,Chưa kiểm tra dữ liệu tông môn
+R0-07,clan data,U,,Chưa kiểm tra dữ liệu gia tộc
+R0-08,master-disciple lineage,U,,Chưa kiểm tra quan hệ sư đồ
+R0-09,relationships,U,,Chưa kiểm tra hảo cảm và thù địch
+R0-10,character traits,U,,Chưa kiểm tra tính cách NPC
+R0-11,items,U,,Chưa kiểm tra danh tính và quyền sở hữu vật phẩm
+R0-12,assets,U,,Chưa kiểm tra linh thạch kho và giao dịch
+R0-13,time,U,,Chưa kiểm tra đơn vị và cập nhật thời gian
+R0-14,seclusion,U,,Chưa kiểm tra bước nhảy thời gian khi bế quan
+R0-15,life-and-death,U,,Chưa kiểm tra tử vong biến mất và phi thăng
+R0-16,production,U,,Chưa kiểm tra xác nhận nguyên liệu và thành phẩm
+R0-17,commissions,U,,Chưa kiểm tra ủy thác và xác nhận hoàn thành
+R0-18,UI,U,,Chưa kiểm tra đăng ký giao diện và action
+R0-19,save-load,U,,Chưa có sanitized save và migration evidence
+R0-20,performance,U,,Chưa có baseline hiệu năng
+R0-21,compatibility,U,,Chưa kiểm tra xung đột với mod khác
+R0-22,game updates,U,,Chưa có cơ chế nhận biết phiên bản không tương thích
