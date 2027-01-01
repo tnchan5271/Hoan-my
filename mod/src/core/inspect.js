@@ -80,6 +80,7 @@ export function inspectNativeRun(tuTien) {
   const gameVersion = tuTien?.gameVersion ?? null;
   const player = readIdentity(character);
   const registry = createEntityRegistry(run);
+  const runtimeFields = ['factionSeats', 'factionLive', 'factionRel', 'factionOverlay', 'birth', 'truyenTong', 'npcNext'];
   return {
     ok: true,
     read_only: true,
@@ -95,6 +96,14 @@ export function inspectNativeRun(tuTien) {
     legacy_collections_present: ['npcList', 'nhanVatKhac']
       .filter((key) => run[key] !== undefined && run[key] !== null),
     mod_data_present: Boolean(run.modData && typeof run.modData === 'object'),
+    runtime_shape: {
+      has_tongMon: Object.hasOwn(run, 'tongMon'),
+      has_family: Object.hasOwn(run, 'family'),
+      runtime_fields: runtimeFields.filter((key) => Object.hasOwn(run, key)),
+      mod_data_namespaces: run.modData && typeof run.modData === 'object'
+        ? Object.keys(run.modData)
+        : [],
+    },
     candidate_time_fields: Object.keys(run).filter((key) => TIME_FIELD_PATTERN.test(key)),
   };
 }

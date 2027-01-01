@@ -20,7 +20,7 @@ function makeGame() {
     modData: { thien_dao: { note: 'keep' } },
   };
   const tuTien = {
-    gameVersion: '0.3.7a',
+    gameVersion: '0.3.7d',
     state() {
       return { run };
     },
@@ -84,14 +84,20 @@ test('entity registry uses canonical npc ids and bounds scanned entries', () => 
 
 test('native inspection separates legacy collections from canonical registry', () => {
   const { tuTien, run } = makeGame();
+  run.factionRel = {};
+  run.birth = {};
   const before = JSON.stringify(run);
   const report = inspectNativeRun(tuTien);
   assert.equal(report.ok, true);
   assert.equal(report.read_only, true);
   assert.equal(report.version_match, true);
-  assert.equal(report.target_game_version, '0.3.7a');
+  assert.equal(report.target_game_version, '0.3.7d');
   assert.equal(report.npc_registry.count, 2);
   assert.deepEqual(report.legacy_collections_present, ['npcList']);
+  assert.equal(report.runtime_shape.has_tongMon, false);
+  assert.equal(report.runtime_shape.has_family, false);
+  assert.deepEqual(report.runtime_shape.runtime_fields, ['factionRel', 'birth']);
+  assert.deepEqual(report.runtime_shape.mod_data_namespaces, ['thien_dao']);
   assert.equal(JSON.stringify(run), before);
 });
 
@@ -107,6 +113,7 @@ test('mod data migration is cloned and rejects unsupported schemas', () => {
 
 test('draft mod data never creates or mutates live modData', () => {
   const { tuTien, run } = makeGame();
+  run.modData.hoang_co_thanh_the = { schemaVersion: 4 };
   const before = JSON.stringify(run);
   const report = createModDataDraft(tuTien);
   assert.equal(report.ok, true);
@@ -116,6 +123,7 @@ test('draft mod data never creates or mutates live modData', () => {
   assert.equal(report.changed, true);
   assert.equal(report.live_unchanged, true);
   assert.equal(JSON.stringify(run), before);
+  assert.equal(run.modData.hoang_co_thanh_the.schemaVersion, 4);
   assert.equal(readModData(run).schemaVersion, undefined);
   const readCopy = readModData(run);
   readCopy.note = 'changed';

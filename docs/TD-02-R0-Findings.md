@@ -63,6 +63,18 @@ Các đường dữ liệu được `FINDINGS.md` mô tả:
 - Raw bundle cho thấy `actSteps` có `Vz`, `d$e`, `scheduleSave`, `saveNow`, `store.setState`; đây là manh mối transaction/save, chưa phải xác nhận save/load/migration.
 - Raw bundle cũng có `run.nam`, `run.active.waiting.kind === "be_quan"`, `run.ketThuc`; cần kiểm thử runtime cho thời gian, bế quan và kết thúc vòng đời.
 
+## Runtime F12 0.3.7d
+
+Báo cáo Console từ game đang chạy đã được ghi nhận trong [TD-02-R0-Runtime-0.3.7d.md](TD-02-R0-Runtime-0.3.7d.md):
+
+- Xác nhận `gameVersion: 0.3.7d`, `tuTien.state` là function và `tuTien.game.modAction` là function.
+- `run.npc` là object có 42 phần tử, khóa có tiền tố `npc.`; `run.modData` có hai namespace hiện có.
+- `run.nhanVat` có `tuiDo` và `linhThach`, nhưng báo cáo không liệt kê `id` trực tiếp; cần probe identity candidate ở cấp `run` thay vì dùng tên hiển thị.
+- Không có top-level `tongMon`/`family` trong snapshot; các khóa `faction*`, `birth` và `truyenTong` là manh mối cần inspect tiếp.
+- `hasSeclusion: false` và `hasEnding: false` chỉ là trạng thái tức thời, không phải bằng chứng cơ chế không tồn tại.
+
+Báo cáo này nâng độ tin cậy của các mục liên quan nhưng **không nâng lên A** vì chưa có full save, save/load, migration hoặc action commit/save thật. Ma trận vẫn giữ **20 B / 2 U / 0 A**.
+
 ## Kết quả cập nhật ma trận R0
 
 - **B — 20 mục:** R0-01 đến R0-19 và R0-22. Mỗi mục đều có `evidence_ref` trỏ tới bundle nghiên cứu hoặc bảng dữ liệu 0.3.7d.
@@ -73,10 +85,10 @@ Chi tiết từng dòng nằm trong `TD-02-R0-Evidence-Matrix.csv`.
 
 ## Bằng chứng cần có tiếp theo
 
-1. Game version/build đang chạy và URL bundle được xác nhận.
-2. Sanitized full save và runtime inspection log có một kiếp đang hoạt động.
+1. Full save đã loại thông tin nhạy cảm khớp runtime **0.3.7d** và một kiếp đang hoạt động.
+2. Runtime probe cho identity người chơi/NPC và cấu trúc faction, birth, truyenTong.
 3. Log thử `mod.addAction`/`game.modAction` kèm kết quả commit/save sau action.
-4. Log thời gian, bế quan/time-skip và baseline hiệu năng.
+4. Log thời gian, bế quan/time-skip và baseline hiệu năng trên runtime 0.3.7d.
 5. Kiểm tra tải lại save, migration, backup recovery và xung đột với mod khác.
 
 Cho tới khi có các bằng chứng trên, R0 chưa được coi là đã vượt qua và không được chuyển sang xây dựng gameplay ở L1–L5.

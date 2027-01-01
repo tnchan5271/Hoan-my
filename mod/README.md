@@ -4,8 +4,8 @@
 
 - Game **Vạn Kiếp Tu Tiên / Myriad Fates: Path to Immortality** có **Mod API v1**.
 - Mod mẫu `thaiho110/vktt-trainer-mod` dùng `mod.yaml`, `main.js` ES module, `mod.addAction`, `mod.log`, `mod.ui.toast`, `tuTien.state().run.nhanVat` và `env.run.nhanVat` trong action.
-- Bundle nghiên cứu `TD_GAME_API_RESEARCH.zip` là bản **0.3.7a**, API **1**; bảng dữ liệu `tu-tien-bang-0.3.7d.zip` là bản **0.3.7d**. Đây là bằng chứng source/data, chưa phải xác nhận một save đang chạy.
-- Manifest hiện nhắm `game_version: 0.3.7a`. Cần kiểm tra build đang chạy trước khi cài mod thật.
+- Bundle nghiên cứu `TD_GAME_API_RESEARCH.zip` là bản **0.3.7a**, API **1**; bảng dữ liệu `tu-tien-bang-0.3.7d.zip` là bản **0.3.7d**. Runtime F12 đã xác nhận game đang chạy **0.3.7d**; đây vẫn là bằng chứng schema, chưa phải full save.
+- Manifest hiện nhắm `game_version: 0.3.7d`. Cần kiểm tra build và save tương ứng trước khi cài mod thật.
 
 Nguồn tham khảo:
 - [vktt-trainer-mod](https://github.com/thaiho110/vktt-trainer-mod)
@@ -45,6 +45,8 @@ test/                         Test Node dùng mock game, không cần dependency
 - Module registry hỗ trợ dependency order, phát hiện cycle/missing dependency và retry khi boot thất bại.
 - `thien_dao:inspect` đọc `run.nhanVat`, `run.npc`, inventory và candidate time fields; registry giới hạn mặc định tối đa 500 entry và báo `truncated` khi bị cắt.
 - `run.npc` là canonical collection cho registry mới. `npcList` và `nhanVatKhac` chỉ được giữ trong inspection cũ như diagnostic, không được coi là API đã xác nhận.
+- Native inspection báo `runtime_shape` cho `tongMon`, `family`, faction/birth/truyenTong fields và các namespace `modData`; không giả định path của bản cũ.
+- Thiếu `id` trực tiếp trên `nhanVat` được báo là warning chưa xác minh, kèm candidate ở cấp `run`; không suy ra identity từ display name.
 - Entity lifecycle theo dõi thêm/cập nhật/xóa NPC và thay đổi player bằng stable ID; khi inspection bị cắt hoặc thiếu collection, nó không suy ra removal/death.
 - Clock đọc `run.nam` và candidate time fields; duplicate sample và backwards year bị chặn cho tới khi core được reset ở biên save/load.
 - Consistency checker báo identity, inventory và modData schema vấn đề; error log và performance meter đều có giới hạn bộ nhớ.

@@ -16,10 +16,14 @@ export function checkConsistency(run, namespace = MOD_ID) {
   const checks = [];
   const character = run.nhanVat;
   const player = readIdentity(character);
+  const runLevelCandidates = ['kiep', 'seed', 'npcNext']
+    .filter((key) => Object.hasOwn(run, key));
   checks.push({
     id: 'player_identity',
-    status: player.id === null ? 'error' : 'ok',
+    status: player.id === null ? 'warning' : 'ok',
     player_id: player.id,
+    identity_verified: player.id !== null,
+    run_level_candidates: runLevelCandidates,
   });
 
   const { type, entries } = collectionEntries(run.npc);

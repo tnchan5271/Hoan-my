@@ -21,7 +21,7 @@ function makeGame() {
     tick: 1,
   };
   const tuTien = {
-    gameVersion: '0.3.7a',
+    gameVersion: '0.3.7d',
     state() {
       return { run };
     },
@@ -186,6 +186,21 @@ test('consistency reports identity and mod data problems without mutation', () =
   const valid = checkConsistency({ nhanVat: { id: 'p' }, npc: { a: { id: 'a' } } });
   assert.equal(valid.ok, true);
   assert.equal(valid.status, 'ok');
+});
+
+test('missing direct player id is an unverified warning, not a fatal error', () => {
+  const report = checkConsistency({
+    kiep: 7,
+    seed: 11,
+    nhanVat: { ten: 'Player' },
+    npc: {},
+  });
+  const identity = report.checks.find((check) => check.id === 'player_identity');
+  assert.equal(report.ok, true);
+  assert.equal(report.status, 'warning');
+  assert.equal(identity.status, 'warning');
+  assert.equal(identity.identity_verified, false);
+  assert.deepEqual(identity.run_level_candidates, ['kiep', 'seed']);
 });
 
 test('error log and performance meter are bounded and copy their reports', () => {
