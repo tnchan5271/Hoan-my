@@ -1,0 +1,37 @@
+id: nghe_tong_hop
+name: Nghề tổng hợp
+version: 1.0.13
+api_version: 1
+game_version: 0.3.7
+author: modding-research
+description: >
+  Gộp Ultimate Crafting, Nghề Nghiệp Tối Đại và Full 10 Hệ + Overreach; khởi đầu Đan tu và có Hỗn Nguyên Đan Đỉnh; tương thích craft_boost Hoang Cổ.
+  Đối chiếu data game 0.3.7: mua trước dược liệu tính cả phụ liệu "phu" dạng tiêu chí (loai/he/pham, loại gate_herb).
+  Kèm content/bang/ 4 công thức mới (An Thần Đan, Dưỡng Cốt Đan, Hộ Thân Kiếm, Băng Sương Kiếm) cùng vật phẩm đầu ra và sách công thức.
+script: main.js
+devices: [desktop]
+options:
+  - key: ultimate_rates
+    label: Tỉ lệ chế tạo Ultimate (Hạ, Trung, Hỏng sang Thượng)
+    type: bool
+    default: true
+  - key: max_professions
+    label: Nghề lên bậc 4, kinh nghiệm 600
+    type: bool
+    default: true
+  - key: ten_elements
+    label: 10 nhóm specialty và overreach cho 4 nghề
+    type: bool
+    default: true
+  - key: unlock_recipes
+    label: Mở khóa toàn bộ bí phương
+    type: bool
+    default: true
+  - key: bag_expand
+    label: Mở rộng túi đồ thêm 300 ô
+    type: bool
+    default: true
+  - key: buy_herbs
+    label: "Mua trước dược liệu luyện chế và ủ rượu: giữ sẵn nguyên liệu, trừ linh thạch theo giá gốc (panel hiện khi mở luyện chế)"
+    type: bool
+    default: false

@@ -1,0 +1,5 @@
+﻿id,ten,loai,pham_cap,canh_gioi,day,gia,mo_ta,tag,_file
+item.nghe_tong_hop_dp_an_than_dan,An Thần Đan phương,don_phuong,2,0,dp.nghe_tong_hop_an_than_dan,30,"Tờ giấy mộc in bí phương An Thần Đan, nét chữ thanh nhã.",,
+item.nghe_tong_hop_dp_duong_cot_dan,Dưỡng Cốt Đan phương,don_phuong,3,1,dp.nghe_tong_hop_duong_cot_dan,150,Ngọc giản chép bí phương Dưỡng Cốt Đan.,,
+item.nghe_tong_hop_dp_ho_than_kiem,Hộ Thân Kiếm đồ phổ,don_phuong,1,0,dp.nghe_tong_hop_ho_than_kiem,8,Tấm ván gỗ khắc hình Hộ Thân Kiếm và mấy dòng dặn cách quai búa.,,
+item.nghe_tong_hop_dp_bang_suong_kiem,Băng Sương Kiếm đồ phổ,don_phuong,3,1,dp.nghe_tong_hop_bang_suong_kiem,150,Ngọc giản chép cách rèn Băng Sương Kiếm.,,
