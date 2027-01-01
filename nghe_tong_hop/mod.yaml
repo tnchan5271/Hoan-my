@@ -1,12 +1,13 @@
 id: nghe_tong_hop
 name: Nghề tổng hợp
-version: 1.0.12
+version: 1.0.13
 api_version: 1
 game_version: 0.3.7
 author: modding-research
 description: >
   Gộp Ultimate Crafting, Nghề Nghiệp Tối Đại và Full 10 Hệ + Overreach; khởi đầu Đan tu và có Hỗn Nguyên Đan Đỉnh; tương thích craft_boost Hoang Cổ.
   Đối chiếu data game 0.3.7: mua trước dược liệu tính cả phụ liệu "phu" dạng tiêu chí (loai/he/pham, loại gate_herb).
+  Kèm content/bang/ 4 công thức mới (An Thần Đan, Dưỡng Cốt Đan, Hộ Thân Kiếm, Băng Sương Kiếm) cùng vật phẩm đầu ra và sách công thức.
 script: main.js
 devices: [desktop]
 options:

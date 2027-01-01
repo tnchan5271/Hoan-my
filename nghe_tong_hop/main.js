@@ -1,5 +1,5 @@
 /**
- * Mod: nghe_tong_hop 1.0.12
+ * Mod: nghe_tong_hop 1.0.13
  * Gộp 3 mod cho nhân vật của người chơi:
  *  - Ultimate Crafting: chuyển Hạ, Trung, Hỏng và Hỏng nặng sang Thượng (1.0.4).
  *  - Nghề Nghiệp Tối Đại: 4 nghề lên bậc 4, kinh nghiệm 600; mở khóa toàn bộ bí phương.
@@ -10,11 +10,14 @@
  *        trong túi (trả linh thạch theo giá gốc). Panel chỉ hiện khi đang mở cửa sổ luyện chế.
  * 1.0.12: đối chiếu data game 0.3.7 — phụ liệu "phu" dạng tiêu chí (loai/he/pham, loại gate_herb)
  *        được mua trước như nguyên liệu ủ; sửa regex nhận diện tab ủ rượu/trà; đồng bộ version.
+ * 1.0.13: thêm content/bang/ 4 công thức mới (2 luyện đan: An Thần Đan, Dưỡng Cốt Đan;
+ *        2 luyện khí: Hộ Thân Kiếm, Băng Sương Kiếm) kèm vật phẩm đầu ra và sách công thức,
+ *        dựng theo đúng format CSV của game, chỉ số lấy từ công thức thật cùng bậc.
  */
 'use strict';
 
 const MOD_ID = 'nghe_tong_hop';
-const VERSION = '1.0.12';
+const VERSION = '1.0.13';
 const PROFESSIONS = ['luyen_dan', 'che_phu', 'luyen_bao', 'tran_phap'];
 const ELEMENT_GROUPS = ['am', 'bang', 'hoa', 'kim', 'loi', 'moc', 'phong', 'tho', 'thuy', 'vo_sac'];
 const MAX_BAC = 4;

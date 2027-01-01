@@ -1,0 +1,3 @@
+﻿id,ten,loai,pham_cap,canh_gioi,gia,mo_ta,he,dung,tag,tran,dot_pha,tu_luyen,xuat_xu,goi_y,bo_qua_duoc_khang,_file
+item.nghe_tong_hop_an_than_dan,An Thần Đan,dan_duoc,2,0,20,"Đan an thần chế từ Sơn Sâm non. Nuốt vào thì tâm tĩnh, thương nhẹ khép miệng, khí huyết hồi một phần tư.",,"[{""heal"":1}]",,"{""khi_huyet"":0.25}",,,,,,
+item.nghe_tong_hop_duong_cot_dan,Dưỡng Cốt Đan,dan_duoc,3,1,120,"Đan dưỡng cốt từ Huyết Linh Chi. Nối gân liền xương, chữa thương nặng; giữa trận hồi bốn phần khí huyết.",,"[{""heal"":2}]",,"{""khi_huyet"":0.4}",,,,,,

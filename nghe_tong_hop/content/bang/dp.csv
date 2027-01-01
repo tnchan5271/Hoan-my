@@ -1,0 +1,5 @@
+﻿id,ten,nghe,ra,chu,nguon,mo_ta,hoa,linh_thach,phu,so,ra_cuc,_file
+dp.nghe_tong_hop_an_than_dan,An Thần Đan phương,luyen_dan,item.nghe_tong_hop_an_than_dan,"[{""id"":""item.son_sam"",""so"":1}]",pho_bien,"Sơn Sâm làm chủ, lửa văn ủ đủ ba ngày thì đan mới tròn.",van,2,,,,
+dp.nghe_tong_hop_duong_cot_dan,Dưỡng Cốt Đan phương,luyen_dan,item.nghe_tong_hop_duong_cot_dan,"[{""id"":""item.huyet_linh_chi"",""so"":1}]",pho_bien,"Huyết Linh Chi làm chủ, thêm một vị linh dược hệ Mộc phẩm cấp từ 2 làm phụ.",van,,"[{""loai"":""linh_duoc"",""he"":[""moc""],""pham"":2,""so"":1}]",,,
+dp.nghe_tong_hop_ho_than_kiem,Hộ Thân Kiếm đồ phổ,luyen_bao,item.nghe_tong_hop_ho_than_kiem,"[{""id"":""item.thiet_khoang"",""so"":1}]",pho_bien,"Một khối Thiết Khoáng, một buổi quai búa, ra một thanh kiếm hộ thân.",,1,,,,
+dp.nghe_tong_hop_bang_suong_kiem,Băng Sương Kiếm đồ phổ,luyen_bao,item.nghe_tong_hop_bang_suong_kiem,"[{""id"":""item.han_thiet"",""so"":2}]",pho_bien,"Hai khối Hàn Thiết gấp chín lần, thêm một vị yêu tài phẩm cấp từ 2 cho lưỡi kiếm có linh tính.",van,20,"[{""loai"":""yeu_tai"",""pham"":2,""so"":1}]",,,
