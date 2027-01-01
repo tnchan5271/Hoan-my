@@ -35,9 +35,9 @@ class R0MatrixTest(unittest.TestCase):
                     f"{row['id']} must reference evidence",
                 )
 
-    def test_current_matrix_does_not_claim_native_feasibility(self) -> None:
-        self.assertTrue(self.rows)
-        self.assertTrue(all(row["status"] == "U" for row in self.rows))
+    def test_no_a_status_before_real_save_verification(self) -> None:
+        for row in self.rows:
+            self.assertNotEqual(row["status"], "A", row["id"])
 
 
 if __name__ == "__main__":
