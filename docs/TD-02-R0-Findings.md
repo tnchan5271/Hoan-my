@@ -41,11 +41,33 @@ Các đường dữ liệu được `FINDINGS.md` mô tả:
 - Đây là bằng chứng về browser global/mod dispatcher, **không phải tài liệu HTTP REST API công khai**.
 - Trạng thái của gói là bằng chứng nghiên cứu do bạn cung cấp; cần runtime inspection độc lập để chốt build đang chạy.
 
+## Bổ sung dữ liệu 0.3.7d và repo Mod
+
+### `tu-tien-bang-0.3.7d.zip`
+
+- Gói chứa **73 file**, chủ yếu là CSV dữ liệu, không phải bằng chứng runtime.
+- `doc-truoc.txt` mô tả bảng dữ liệu bản **0.3.7d**; định dạng dùng `a|b|c`, trường lồng nhau là JSON, `_file` chỉ nguồn file.
+- Tài liệu nói mod có thể sửa nội dung trong `content/bang/`; ID hiện có chỉ sửa ô văn bản, ô trống giữ nguyên, `~` xóa trường; ID mới dùng `<tiền tố>.<id mod>_<tên>`.
+- Các bảng quan sát được gồm `npc.csv`, `school.csv`, `school_line.csv`, `role.csv`, `the_luc.csv`, `world.csv`, `kho_phu.csv`, `item_nguyen_lieu.csv`.
+- Trường đáng chú ý: NPC có `id`, `ten`, `loai`, `tam_tinh`, `canh_gioi`, `the_luc`, `the_luc_id`, `bi_mat`, `tinh_cach`, `chronicle_lines`, `seat`, `toc`; `role.csv` có `viec_nho` với các tác vụ `fetch`, `slay`, `deliver`, `escort`; `world.csv` có `requires`, `khi_bat_dau`, `khi_het_han`, `lan_truyen`, `chu_ky_nam`.
+- Đây là dữ liệu nội dung/cấu hình, **chưa chứng minh** save runtime, quyền ghi API hoặc hành vi của một ván chơi đang chạy.
+
+### Repo `tnchan5271/Mod` — PR #1
+
+- `mod/mod.yaml` khai báo `id: thien_dao`, `api_version: 1`, nhưng `game_version: 0.3.6`.
+- Phiên bản này cũ hơn bundle nghiên cứu **0.3.7a** và bảng dữ liệu **0.3.7d**; cần chỉnh version trước khi kiểm thử tương thích.
+- `mod/src/core/game.js` dùng `tuTien.state().run`, `run.nhanVat`, `character.tuiDo`; các chuỗi này có trong bundle 0.3.7a.
+- Bundle có `run.npc` dạng object map. Ngược lại `npcList` và `nhanVatKhac` **không có match** trong bundle 0.3.7a; các collection này trong inspector cần được coi là chưa xác minh hoặc cũ.
+- `findNpc` có fallback theo collection key là hướng đúng vì runtime NPC có thể là object map; không nên fallback sang display name nếu cần định danh ổn định.
+- `spike.js` mới clone/draft inventory và đăng ký `thien_dao:spike`; tests dùng mock `gameVersion: '0.3.6'`. Chưa có ghi save thật.
+- Raw bundle cho thấy `actSteps` có `Vz`, `d$e`, `scheduleSave`, `saveNow`, `store.setState`; đây là manh mối transaction/save, chưa phải xác nhận save/load/migration.
+- Raw bundle cũng có `run.nam`, `run.active.waiting.kind === "be_quan"`, `run.ketThuc`; cần kiểm thử runtime cho thời gian, bế quan và kết thúc vòng đời.
+
 ## Kết quả cập nhật ma trận R0
 
-- **B — 16 mục:** R0-01, R0-02, R0-04, R0-05, R0-06, R0-07, R0-08, R0-09, R0-10, R0-11, R0-12, R0-15, R0-16, R0-17, R0-18, R0-22. Mỗi mục đều có `evidence_ref` trỏ tới gói nghiên cứu.
-- **U — 6 mục:** R0-03, R0-13, R0-14, R0-19, R0-20, R0-21.
-- **A — 0 mục:** chưa có kiểm tra save thật và commit giao dịch thật, nên chưa nâng mục nào lên A.
+- **B — 20 mục:** R0-01 đến R0-19 và R0-22. Mỗi mục đều có `evidence_ref` trỏ tới bundle nghiên cứu hoặc bảng dữ liệu 0.3.7d.
+- **U — 2 mục:** R0-20 (hiệu năng), R0-21 (tương thích mod).
+- **A — 0 mục:** chưa có kiểm tra save thật và commit giao dịch thật, nên chưa nâng mục nào lên A. R0 vẫn chưa vượt qua dù đã có 20 mục B.
 
 Chi tiết từng dòng nằm trong `TD-02-R0-Evidence-Matrix.csv`.
 

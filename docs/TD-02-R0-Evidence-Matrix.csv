@@ -1,23 +1,23 @@
 id,area,status,evidence_ref,notes
 R0-01,game version,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#version,"Bundle 0.3.7a/API 1; trang live chỉ trả loading shell, cần xác nhận build đang chạy"
-R0-02,mod environment,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#methodTypes.modAction;raw/mod/patchable.json,Có mod.addAction/game.modAction và registry; chưa thử mod thật
-R0-03,game lifecycle,U,,Chưa có runtime lifecycle log; hasRun=false
-R0-04,NPC identity,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#newMemberId;runtime/evidence.json#modules.core/world/faction#createNpcFromVirtual,Có định danh ảo/materialize trong source; chưa kiểm tra save/load
-R0-05,player identity,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#playerBloc;runtime/evidence.json#modules.core/world/faction#isPlayerSeat,Có tham chiếu player/run.nhanVat; chưa xác nhận identity xuyên save
-R0-06,sect data,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#sectInfo;FINDINGS.md#Kho-và-tài-sản,Có sectInfo/factionMembers/run.tongMon.storage; chưa có full save
-R0-07,clan data,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/admin/seat_cave#seatOwnerAt;FINDINGS.md#Kho-và-tài-sản,Có seat owner/storage; chưa kiểm tra clan save
-R0-08,master-disciple lineage,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#createOuterDisciple;runtime/evidence.json#modules.core/world/faction#masterCandidates,Có chức năng đệ tử/chân truyền tĩnh; chưa kiểm tra truyền thừa sau load
-R0-09,relationships,B,TD_GAME_API_RESEARCH.zip:extract/extraction-index.json#core/world/faction_rel,Module quan hệ 16/16 tên resolved; cần runtime kiểm tra
-R0-10,character traits,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#TEMPERAMENTS;runtime/evidence.json#modules.core/world/faction#buildTraitTable,Có bảng tính cách/trait; chưa kiểm tra lưu tính cách
-R0-11,items,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#probes.itemTransfer;runtime/evidence.json#methodTypes.putInStorage,Fixture transfer 5/0→3/2→4/1; chưa thử save thật
-R0-12,assets,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#probes.seatAndTreasury;FINDINGS.md#Ngân-khố,Có treasury fixture 50→52; chưa kiểm tra commit giao dịch thật
-R0-13,time,U,,Chưa có bằng chứng đơn vị/thời gian game và time-skip
-R0-14,seclusion,U,,Chưa có bằng chứng bế quan/time-skip
-R0-15,life-and-death,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#killVirtualMember;extract/core__admin__actions.js#doAscend,Có hàm tử vong/thăng thiên tĩnh; chưa kiểm tra vòng đời thật
-R0-16,production,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/admin/actions#doCraftOrder;runtime/evidence.json#modules.core/progress/cave_dwelling#harvest,Có craft/harvest functions; chưa kiểm tra transaction sản xuất
-R0-17,commissions,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/admin/actions#doCommission;runtime/evidence.json#modules.core/admin/actions#doCollectCommission,Có commission API tĩnh; chưa thử hoàn thành nhiệm vụ thật
-R0-18,UI,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#methodTypes.modAction;raw/mod/patchable.json,Có mod action/UI patch points; chưa kiểm tra giao diện hoàn chỉnh
-R0-19,save-load,U,,Chưa có sanitized save và kiểm tra commit/migration
-R0-20,performance,U,,Chưa có baseline hiệu năng
-R0-21,compatibility,U,,Chưa kiểm tra xung đột với mod khác; mods=[]
-R0-22,game updates,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#resources;raw/update-hold-sw.js;raw/sw.js,Có service worker/update assets; chưa test cập nhật không tương thích
+R0-02,mod environment,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#methodTypes.modAction;TD_GAME_API_RESEARCH.zip:raw/mod/patchable.json,Có mod.addAction/game.modAction và registry; chưa thử mod thật
+R0-03,game lifecycle,B,TD_GAME_API_RESEARCH.zip:raw/assets/index-ObDbc0kF.js#window.tuTienMods;TD_GAME_API_RESEARCH.zip:runtime/evidence.json#phase,Có loader/registry/phase ready; chưa thử boot/ready với mod thật
+R0-04,NPC identity,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#newMemberId;TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#createNpcFromVirtual;tu-tien-bang-0.3.7d.zip:npc.csv,Có định danh ảo/materialize trong source; chưa kiểm tra save/load
+R0-05,player identity,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#playerBloc;TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#isPlayerSeat,Có tham chiếu player/run.nhanVat; chưa xác nhận identity xuyên save
+R0-06,sect data,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#sectInfo;TD_GAME_API_RESEARCH.zip:FINDINGS.md#Kho-và-tài-sản;tu-tien-bang-0.3.7d.zip:school.csv;tu-tien-bang-0.3.7d.zip:the_luc.csv,Có sectInfo/factionMembers/run.tongMon.storage; chưa có full save
+R0-07,clan data,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/admin/seat_cave#seatOwnerAt;TD_GAME_API_RESEARCH.zip:FINDINGS.md#Kho-và-tài-sản;tu-tien-bang-0.3.7d.zip:kho_phu.csv,Có seat owner/storage; chưa kiểm tra clan save
+R0-08,master-disciple lineage,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#createOuterDisciple;TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#masterCandidates;tu-tien-bang-0.3.7d.zip:npc.csv;tu-tien-bang-0.3.7d.zip:school_line.csv,Có chức năng đệ tử/chân truyền tĩnh; chưa kiểm tra truyền thừa sau load
+R0-09,relationships,B,TD_GAME_API_RESEARCH.zip:extract/extraction-index.json#core/world/faction_rel;tu-tien-bang-0.3.7d.zip:the_luc.csv;tu-tien-bang-0.3.7d.zip:world.csv,Module quan hệ 16/16 tên resolved; cần runtime kiểm tra
+R0-10,character traits,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#TEMPERAMENTS;TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#buildTraitTable;tu-tien-bang-0.3.7d.zip:npc.csv;tu-tien-bang-0.3.7d.zip:dac_trung.csv,Có bảng tính cách/trait; chưa kiểm tra lưu tính cách
+R0-11,items,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#probes.itemTransfer;TD_GAME_API_RESEARCH.zip:runtime/evidence.json#methodTypes.putInStorage;tu-tien-bang-0.3.7d.zip:item_nguyen_lieu.csv,Fixture transfer 5/0→3/2→4/1; chưa thử save thật
+R0-12,assets,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#probes.seatAndTreasury;TD_GAME_API_RESEARCH.zip:FINDINGS.md#Ngân-khố;tu-tien-bang-0.3.7d.zip:kho_phu.csv,Có treasury fixture 50→52; chưa kiểm tra commit giao dịch thật
+R0-13,time,B,TD_GAME_API_RESEARCH.zip:raw/assets/index-ObDbc0kF.js#run.nam;TD_GAME_API_RESEARCH.zip:extract/runtime-dispatch-and-grade.json#actSteps,Có run.nam và actSteps/scheduleSave; chưa đo time-skip
+R0-14,seclusion,B,TD_GAME_API_RESEARCH.zip:raw/assets/index-ObDbc0kF.js#ev.be_quan;TD_GAME_API_RESEARCH.zip:raw/assets/index-ObDbc0kF.js#run.active.waiting,Có luồng be_quan; chưa đo time-skip/bế quan thật
+R0-15,life-and-death,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/world/faction#killVirtualMember;TD_GAME_API_RESEARCH.zip:extract/core__admin__actions.js#doAscend,Có hàm tử vong/thăng thiên tĩnh; chưa kiểm tra vòng đời thật
+R0-16,production,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/admin/actions#doCraftOrder;TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/progress/cave_dwelling#harvest;tu-tien-bang-0.3.7d.zip:brew.csv;tu-tien-bang-0.3.7d.zip:kho_phu.csv,Có craft/harvest functions; chưa kiểm tra transaction sản xuất
+R0-17,commissions,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/admin/actions#doCommission;TD_GAME_API_RESEARCH.zip:runtime/evidence.json#modules.core/admin/actions#doCollectCommission;tu-tien-bang-0.3.7d.zip:role.csv;tu-tien-bang-0.3.7d.zip:favor.csv;tu-tien-bang-0.3.7d.zip:favor_fetch.csv;tu-tien-bang-0.3.7d.zip:favor_pay.csv,Có commission API tĩnh; chưa thử hoàn thành nhiệm vụ thật
+R0-18,UI,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#methodTypes.modAction;TD_GAME_API_RESEARCH.zip:raw/mod/patchable.json;tu-tien-bang-0.3.7d.zip:doc-truoc.txt,Có mod action/UI patch points; chưa kiểm tra giao diện hoàn chỉnh
+R0-19,save-load,B,TD_GAME_API_RESEARCH.zip:extract/runtime-dispatch-and-grade.json#actSteps;TD_GAME_API_RESEARCH.zip:raw/assets/saveSealer.worker-CvyVo4lN.js,Có Vz/d$e/scheduleSave/saveNow; chưa có sanitized save/load/migration
+R0-20,performance,U,TD_GAME_API_RESEARCH.zip:,Chưa có baseline hiệu năng
+R0-21,compatibility,U,TD_GAME_API_RESEARCH.zip:,Chưa kiểm tra xung đột với mod khác; mods=[]
+R0-22,game updates,B,TD_GAME_API_RESEARCH.zip:runtime/evidence.json#resources;TD_GAME_API_RESEARCH.zip:raw/update-hold-sw.js;TD_GAME_API_RESEARCH.zip:raw/sw.js;tu-tien-bang-0.3.7d.zip:doc-truoc.txt,Có service worker/update assets; chưa test cập nhật không tương thích

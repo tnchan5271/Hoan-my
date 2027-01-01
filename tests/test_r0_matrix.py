@@ -35,6 +35,15 @@ class R0MatrixTest(unittest.TestCase):
                     f"{row['id']} must reference evidence",
                 )
 
+    def test_evidence_refs_are_traceable(self) -> None:
+        prefixes = ("TD_GAME_API_RESEARCH.zip:", "tu-tien-bang-0.3.7d.zip:")
+        for row in self.rows:
+            for ref in row["evidence_ref"].split(";"):
+                self.assertTrue(
+                    ref.startswith(prefixes),
+                    f"{row['id']} has untraceable evidence ref: {ref}",
+                )
+
     def test_no_a_status_before_real_save_verification(self) -> None:
         for row in self.rows:
             self.assertNotEqual(row["status"], "A", row["id"])
