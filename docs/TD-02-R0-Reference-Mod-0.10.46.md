@@ -23,6 +23,7 @@
 - Giữ `run.npc` là canonical object map và hỗ trợ cả collection key lẫn direct ID khi tra cứu.
 - Không dùng display name làm identity; lookup không duy nhất phải trả `null` thay vì chọn bản ghi đầu tiên.
 - Registry báo duplicate ID và bản ghi không hợp lệ; player identity thiếu ID trực tiếp được báo candidate chưa xác minh.
+- Base mod adapter đọc namespace `thien_dao_tong_toc`, metadata global và count; không gọi `boot`/`ready`, helper khởi tạo hoặc action ghi của base mod.
 - Draft transaction validate JSON/schema, backup/restore và áp dụng operation trên bản `modData` đã clone; chỉ chạm namespace `thien_dao`, không sửa namespace của mod khác.
 - Subscription chỉ sync thời gian khi callback xảy ra; không quét NPC và bị vô hiệu sau destroy.
 - Life flags chỉ là trạng thái chưa xác minh; không suy ra tử vong từ việc NPC bị thiếu.

@@ -69,6 +69,7 @@ Các đường dữ liệu được `FINDINGS.md` mô tả:
 
 - ZIP `Thien-Dao-0.10.46-Tu-Tri.zip` là mod `thien_dao_tong_toc` 0.10.46, target API 1/game 0.3.7a, có nhiều API path NPC, faction, family, modData và save.
 - Namespace `thien_dao_tong_toc` khớp runtime `modData`; source hữu ích để harden đọc và giữ namespace riêng.
+- Đã thêm base-mod inspector read-only cho namespace/global metadata và count; không gọi base mod boot/ready hay action ghi.
 - Mod cũ có `store.setState`/`saveNow`, nhưng mình không copy cơ chế ghi vì chưa có bằng chứng transaction/save/migration.
 - File VKT có header `VKTT1.` và payload Base64 thành binary/obfuscated, chưa phải JSON readable; chưa đủ làm full-save evidence.
 

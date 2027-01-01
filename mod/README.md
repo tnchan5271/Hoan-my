@@ -36,7 +36,8 @@ src/core/diagnostics.js       Bounded error/info log
 src/core/performance.js       Bounded timing metrics cho explicit operations
 src/core/persistence.js       Draft transaction: validate, migrate, backup/restore và apply trên clone
 src/core/inspect.js           Inspection cũ và native inspection read-only
-src/core/actions.js           Actions inspect, draft, core-sync và core-report
+src/core/base-mod.js          Base mod metadata/namespace inspector read-only
+src/core/actions.js           Actions inspect, draft, base-mod, core-sync và core-report
 src/core/identity.js          Identity, collection key, player candidates và NPC matching
 src/core/life-state.js        Explicit nhưng unverified NPC life flags
 src/core/game.js              Adapter đọc run, nhân vật, kho, NPC, log và toast
@@ -57,6 +58,7 @@ test/                         Test Node dùng mock game, không cần dependency
 - Clock đọc `run.nam` và candidate time fields; duplicate sample và backwards year bị chặn cho tới khi core được reset ở biên save/load.
 - Consistency checker báo identity, inventory và modData schema vấn đề; error log và performance meter đều có giới hạn bộ nhớ.
 - `thien_dao:core-sync` và `thien_dao:core-report` chỉ tạo báo cáo read-only, không quét NPC mỗi khung hình.
+- `thien_dao:base-mod` đọc namespace `thien_dao_tong_toc`, metadata `window.__TD_TT_CORE_DEF` và count; không gọi `boot`/`ready`, helper khởi tạo hoặc action ghi của base mod. Reference base mod target `0.3.7a`, runtime hiện tại `0.3.7d` nên mọi path đều được guard.
 - Module `events` dùng `subscribe` nếu game cung cấp; callback chỉ sync thời gian, không quét NPC và bị vô hiệu sau destroy. API không có subscribe hoặc unsubscribe được báo rõ.
 - Life flags `daChet`/`chet`/`song` được ghi nhận như trạng thái chưa xác minh; NPC bị thiếu không được suy ra là đã chết.
 - `thien_dao:draft` đọc `run.modData.thien_dao`, validate JSON/schema, tạo backup trên clone và báo `live_unchanged`; action chỉ trả report, không expose dữ liệu save.
