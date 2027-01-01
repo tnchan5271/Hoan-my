@@ -22,6 +22,7 @@ Tham khảo thêm [reference mod 0.10.46 và giới hạn file VKT](../docs/TD-0
 mod.yaml                      Khai báo id, api_version, game_version và script
 main.js                       Đăng ký mod vào window.tuTienMods với boot/ready
 src/core/runtime.js           Composition root và lifecycle của mod
+src/core/runtime-subscription.js Guarded subscribe cho time-only events
 src/core/core.js              L1 core composition và read-only sync/report
 src/core/lifecycle.js         Boot/ready/destroy idempotent và cleanup
 src/core/module-registry.js   Module dependencies, start/stop và retry
@@ -37,6 +38,7 @@ src/core/persistence.js       Đọc/migrate modData trên draft, không ghi liv
 src/core/inspect.js           Inspection cũ và native inspection read-only
 src/core/actions.js           Actions inspect, draft, core-sync và core-report
 src/core/identity.js          Identity, collection key, player candidates và NPC matching
+src/core/life-state.js        Explicit nhưng unverified NPC life flags
 src/core/game.js              Adapter đọc run, nhân vật, kho, NPC, log và toast
 src/core/spike.js             Technical spike cũ và action thien_dao:spike
 test/                         Test Node dùng mock game, không cần dependency
@@ -55,6 +57,8 @@ test/                         Test Node dùng mock game, không cần dependency
 - Clock đọc `run.nam` và candidate time fields; duplicate sample và backwards year bị chặn cho tới khi core được reset ở biên save/load.
 - Consistency checker báo identity, inventory và modData schema vấn đề; error log và performance meter đều có giới hạn bộ nhớ.
 - `thien_dao:core-sync` và `thien_dao:core-report` chỉ tạo báo cáo read-only, không quét NPC mỗi khung hình.
+- Module `events` dùng `subscribe` nếu game cung cấp; callback chỉ sync thời gian, không quét NPC và bị vô hiệu sau destroy. API không có subscribe hoặc unsubscribe được báo rõ.
+- Life flags `daChet`/`chet`/`song` được ghi nhận như trạng thái chưa xác minh; NPC bị thiếu không được suy ra là đã chết.
 - `thien_dao:draft` đọc `run.modData.thien_dao`, migrate schema trên bản clone và báo `live_unchanged`; không tạo `modData`, không ghi state và không gọi save.
 - `thien_dao:spike` được giữ để tương thích regression cũ; nó chỉ clone inventory và không ghi save thật.
 - Chưa có bằng chứng ID ổn định qua reload, NPC ngoài phạm vi người chơi, migration save thật, time skip hoặc tương thích với mod khác.

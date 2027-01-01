@@ -38,15 +38,28 @@ export function createEntityLifecycle({ eventLimit = 100, inspectLimit = 500 } =
     const added = [];
     const updated = [];
     const removed = [];
+    const lifeFlagChanges = [];
 
     for (const identity of current) {
       const previous = known.get(identity.id);
       if (!previous) {
         added.push(identity.id);
         record('npc_added', { entity_id: identity.id });
-      } else if (previous.name !== identity.name) {
-        updated.push(identity.id);
-        record('npc_updated', { entity_id: identity.id });
+      } else {
+        if (previous.name !== identity.name) {
+          updated.push(identity.id);
+          record('npc_updated', { entity_id: identity.id });
+        }
+        const previousLife = previous.life?.status ?? 'unknown';
+        const nextLife = identity.life?.status ?? 'unknown';
+        if (previousLife !== nextLife) {
+          lifeFlagChanges.push(identity.id);
+          record('npc_life_flag_changed', {
+            entity_id: identity.id,
+            from: previousLife,
+            to: nextLife,
+          });
+        }
       }
     }
 
@@ -72,7 +85,9 @@ export function createEntityLifecycle({ eventLimit = 100, inspectLimit = 500 } =
       }
     }
 
-    for (const identity of current) known.set(identity.id, { name: identity.name });
+    for (const identity of current) {
+      known.set(identity.id, { name: identity.name, life: identity.life });
+    }
     if (hasNpcCollection && !stats.truncated) {
       for (const id of removed) known.delete(id);
     }
@@ -88,6 +103,7 @@ export function createEntityLifecycle({ eventLimit = 100, inspectLimit = 500 } =
       added: added.length,
       updated: updated.length,
       removed: removed.length,
+      life_flag_changes: lifeFlagChanges.length,
       npc_count: stats.count,
       missing_id: stats.missing_id,
       truncated: stats.truncated,

@@ -24,4 +24,6 @@
 - Không dùng display name làm identity; lookup không duy nhất phải trả `null` thay vì chọn bản ghi đầu tiên.
 - Registry báo duplicate ID và bản ghi không hợp lệ; player identity thiếu ID trực tiếp được báo candidate chưa xác minh.
 - Draft `modData` chỉ chạm namespace `thien_dao`, không sửa namespace của mod khác.
+- Subscription chỉ sync thời gian khi callback xảy ra; không quét NPC và bị vô hiệu sau destroy.
+- Life flags chỉ là trạng thái chưa xác minh; không suy ra tử vong từ việc NPC bị thiếu.
 - Phạm vi hiện tại vẫn là read-only/draft; R0 chưa được nâng lên A.

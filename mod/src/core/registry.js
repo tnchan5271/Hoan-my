@@ -1,5 +1,6 @@
 import { normalizeConfig } from './config.js';
 import { collectionEntries, readEntityIdentity } from './identity.js';
+import { readLifeState } from './life-state.js';
 
 export { collectionEntries } from './identity.js';
 
@@ -31,6 +32,7 @@ export function createEntityRegistry(run, overrides = {}) {
       name: identity.name,
       id_source: identity.id_source,
       collection_key: identity.collection_key,
+      life: readLifeState(npc),
     }));
   }
 
