@@ -34,7 +34,7 @@ src/core/processing-guard.js  Bounded duplicate-processing guard
 src/core/consistency.js       Kiểm tra identity, inventory và modData
 src/core/diagnostics.js       Bounded error/info log
 src/core/performance.js       Bounded timing metrics cho explicit operations
-src/core/persistence.js       Đọc/migrate modData trên draft, không ghi live state
+src/core/persistence.js       Draft transaction: validate, migrate, backup/restore và apply trên clone
 src/core/inspect.js           Inspection cũ và native inspection read-only
 src/core/actions.js           Actions inspect, draft, core-sync và core-report
 src/core/identity.js          Identity, collection key, player candidates và NPC matching
@@ -59,7 +59,8 @@ test/                         Test Node dùng mock game, không cần dependency
 - `thien_dao:core-sync` và `thien_dao:core-report` chỉ tạo báo cáo read-only, không quét NPC mỗi khung hình.
 - Module `events` dùng `subscribe` nếu game cung cấp; callback chỉ sync thời gian, không quét NPC và bị vô hiệu sau destroy. API không có subscribe hoặc unsubscribe được báo rõ.
 - Life flags `daChet`/`chet`/`song` được ghi nhận như trạng thái chưa xác minh; NPC bị thiếu không được suy ra là đã chết.
-- `thien_dao:draft` đọc `run.modData.thien_dao`, migrate schema trên bản clone và báo `live_unchanged`; không tạo `modData`, không ghi state và không gọi save.
+- `thien_dao:draft` đọc `run.modData.thien_dao`, validate JSON/schema, tạo backup trên clone và báo `live_unchanged`; action chỉ trả report, không expose dữ liệu save.
+- Transaction API hỗ trợ set/delete theo path an toàn, giới hạn 100 operation, chặn prototype pollution/cycle/giá trị không JSON-safe và áp dụng lên bản `modData` đã clone; không ghi live state hoặc save.
 - `thien_dao:spike` được giữ để tương thích regression cũ; nó chỉ clone inventory và không ghi save thật.
 - Chưa có bằng chứng ID ổn định qua reload, NPC ngoài phạm vi người chơi, migration save thật, time skip hoặc tương thích với mod khác.
 
