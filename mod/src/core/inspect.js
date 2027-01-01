@@ -1,4 +1,5 @@
 import { getRun, getCharacter, getInventory, readIdentity } from './game.js';
+import { readPlayerIdentity } from './identity.js';
 import { createEntityRegistry } from './registry.js';
 import { TARGET_GAME_VERSION } from './version.js';
 
@@ -78,7 +79,7 @@ export function inspectNativeRun(tuTien) {
     return { ok: false, error: 'Chưa vào kiếp chơi', read_only: true };
   }
   const gameVersion = tuTien?.gameVersion ?? null;
-  const player = readIdentity(character);
+  const player = readPlayerIdentity(run);
   const registry = createEntityRegistry(run);
   const runtimeFields = ['factionSeats', 'factionLive', 'factionRel', 'factionOverlay', 'birth', 'truyenTong', 'npcNext'];
   return {

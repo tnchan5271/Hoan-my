@@ -1,15 +1,7 @@
 import { normalizeConfig } from './config.js';
-import { readIdentity } from './game.js';
+import { collectionEntries, readEntityIdentity } from './identity.js';
 
-export function collectionEntries(collection) {
-  if (Array.isArray(collection)) {
-    return { type: 'array', entries: collection.map((npc) => [null, npc]) };
-  }
-  if (collection && typeof collection === 'object') {
-    return { type: 'object', entries: Object.entries(collection) };
-  }
-  return { type: typeof collection, entries: [] };
-}
+export { collectionEntries } from './identity.js';
 
 export function createEntityRegistry(run, overrides = {}) {
   const config = normalizeConfig(overrides);
@@ -17,21 +9,29 @@ export function createEntityRegistry(run, overrides = {}) {
   const { type, entries } = collectionEntries(collection);
   const selected = entries.slice(0, config.inspectLimit);
   const identities = new Map();
+  const duplicateIds = new Set();
   let missingId = 0;
 
   for (const [key, npc] of selected) {
-    const identity = readIdentity(npc, type === 'object' ? key : null);
+    if (!npc || typeof npc !== 'object') {
+      missingId += 1;
+      continue;
+    }
+    const identity = readEntityIdentity(npc, type === 'object' ? key : null);
     if (identity.id === null) {
       missingId += 1;
       continue;
     }
-    if (!identities.has(identity.id)) {
-      identities.set(identity.id, Object.freeze({
-        id: identity.id,
-        name: identity.name,
-        id_source: identity.id_source,
-      }));
+    if (identities.has(identity.id)) {
+      duplicateIds.add(identity.id);
+      continue;
     }
+    identities.set(identity.id, Object.freeze({
+      id: identity.id,
+      name: identity.name,
+      id_source: identity.id_source,
+      collection_key: identity.collection_key,
+    }));
   }
 
   return {
@@ -50,6 +50,7 @@ export function createEntityRegistry(run, overrides = {}) {
         scanned: selected.length,
         count: identities.size,
         missing_id: missingId,
+        duplicate_ids: Array.from(duplicateIds).slice(0, 20),
         truncated: entries.length > selected.length,
       };
     },

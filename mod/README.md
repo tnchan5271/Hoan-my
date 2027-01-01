@@ -14,6 +14,8 @@ Nguồn tham khảo:
 
 Đã đối chiếu thêm bằng chứng R0 trong [R0 findings](../docs/TD-02-R0-Findings.md): có candidate `run.npc`, `run.family.members`, `run.modData`, NPC `parents/generation` và character snapshot. Đây chỉ là bằng chứng source; full save thật, quyền ghi, migration, time skip và runtime compatibility vẫn chưa được xác minh.
 
+Tham khảo thêm [reference mod 0.10.46 và giới hạn file VKT](../docs/TD-02-R0-Reference-Mod-0.10.46.md).
+
 ## Cấu trúc mod
 
 ```text
@@ -34,6 +36,7 @@ src/core/performance.js       Bounded timing metrics cho explicit operations
 src/core/persistence.js       Đọc/migrate modData trên draft, không ghi live state
 src/core/inspect.js           Inspection cũ và native inspection read-only
 src/core/actions.js           Actions inspect, draft, core-sync và core-report
+src/core/identity.js          Identity, collection key, player candidates và NPC matching
 src/core/game.js              Adapter đọc run, nhân vật, kho, NPC, log và toast
 src/core/spike.js             Technical spike cũ và action thien_dao:spike
 test/                         Test Node dùng mock game, không cần dependency
@@ -47,7 +50,8 @@ test/                         Test Node dùng mock game, không cần dependency
 - `run.npc` là canonical collection cho registry mới. `npcList` và `nhanVatKhac` chỉ được giữ trong inspection cũ như diagnostic, không được coi là API đã xác nhận.
 - Native inspection báo `runtime_shape` cho `tongMon`, `family`, faction/birth/truyenTong fields và các namespace `modData`; không giả định path của bản cũ.
 - Thiếu `id` trực tiếp trên `nhanVat` được báo là warning chưa xác minh, kèm candidate ở cấp `run`; không suy ra identity từ display name.
-- Entity lifecycle theo dõi thêm/cập nhật/xóa NPC và thay đổi player bằng stable ID; khi inspection bị cắt hoặc thiếu collection, nó không suy ra removal/death.
+- NPC matching hỗ trợ direct ID và collection key của object map; nếu nhiều record trùng identity, lookup trả `null` thay vì chọn record đầu tiên.
+- Registry báo `duplicate_ids` và bản ghi invalid; entity lifecycle không suy ra removal/death khi inspection bị cắt hoặc thiếu collection.
 - Clock đọc `run.nam` và candidate time fields; duplicate sample và backwards year bị chặn cho tới khi core được reset ở biên save/load.
 - Consistency checker báo identity, inventory và modData schema vấn đề; error log và performance meter đều có giới hạn bộ nhớ.
 - `thien_dao:core-sync` và `thien_dao:core-report` chỉ tạo báo cáo read-only, không quét NPC mỗi khung hình.

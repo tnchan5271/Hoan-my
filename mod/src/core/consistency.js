@@ -1,4 +1,4 @@
-import { readIdentity } from './game.js';
+import { readEntityIdentity, readPlayerIdentity } from './identity.js';
 import { readModData, migrateModData } from './persistence.js';
 import { collectionEntries } from './registry.js';
 import { MOD_ID } from './version.js';
@@ -15,15 +15,13 @@ export function checkConsistency(run, namespace = MOD_ID) {
 
   const checks = [];
   const character = run.nhanVat;
-  const player = readIdentity(character);
-  const runLevelCandidates = ['kiep', 'seed', 'npcNext']
-    .filter((key) => Object.hasOwn(run, key));
+  const player = readPlayerIdentity(run);
   checks.push({
     id: 'player_identity',
-    status: player.id === null ? 'warning' : 'ok',
+    status: player.identity_verified ? 'ok' : 'warning',
     player_id: player.id,
-    identity_verified: player.id !== null,
-    run_level_candidates: runLevelCandidates,
+    identity_verified: player.identity_verified,
+    identity_candidates: player.identity_candidates,
   });
 
   const { type, entries } = collectionEntries(run.npc);
@@ -31,7 +29,11 @@ export function checkConsistency(run, namespace = MOD_ID) {
   const duplicateIds = new Set();
   let missingId = 0;
   for (const [key, npc] of entries) {
-    const identity = readIdentity(npc, type === 'object' ? key : null);
+    if (!npc || typeof npc !== 'object') {
+      missingId += 1;
+      continue;
+    }
+    const identity = readEntityIdentity(npc, type === 'object' ? key : null);
     if (identity.id === null) {
       missingId += 1;
     } else if (seen.has(identity.id)) {

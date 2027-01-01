@@ -63,6 +63,15 @@ Các đường dữ liệu được `FINDINGS.md` mô tả:
 - Raw bundle cho thấy `actSteps` có `Vz`, `d$e`, `scheduleSave`, `saveNow`, `store.setState`; đây là manh mối transaction/save, chưa phải xác nhận save/load/migration.
 - Raw bundle cũng có `run.nam`, `run.active.waiting.kind === "be_quan"`, `run.ketThuc`; cần kiểm thử runtime cho thời gian, bế quan và kết thúc vòng đời.
 
+## Reference mod 0.10.46 và file VKT
+
+Đã phân tích [TD-02-R0-Reference-Mod-0.10.46.md](TD-02-R0-Reference-Mod-0.10.46.md):
+
+- ZIP `Thien-Dao-0.10.46-Tu-Tri.zip` là mod `thien_dao_tong_toc` 0.10.46, target API 1/game 0.3.7a, có nhiều API path NPC, faction, family, modData và save.
+- Namespace `thien_dao_tong_toc` khớp runtime `modData`; source hữu ích để harden đọc và giữ namespace riêng.
+- Mod cũ có `store.setState`/`saveNow`, nhưng mình không copy cơ chế ghi vì chưa có bằng chứng transaction/save/migration.
+- File VKT có header `VKTT1.` và payload Base64 thành binary/obfuscated, chưa phải JSON readable; chưa đủ làm full-save evidence.
+
 ## Runtime F12 0.3.7d
 
 Báo cáo Console từ game đang chạy đã được ghi nhận trong [TD-02-R0-Runtime-0.3.7d.md](TD-02-R0-Runtime-0.3.7d.md):

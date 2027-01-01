@@ -200,7 +200,10 @@ test('missing direct player id is an unverified warning, not a fatal error', () 
   assert.equal(report.status, 'warning');
   assert.equal(identity.status, 'warning');
   assert.equal(identity.identity_verified, false);
-  assert.deepEqual(identity.run_level_candidates, ['kiep', 'seed']);
+  assert.deepEqual(identity.identity_candidates, [
+    { source: 'run.kiep', verified: false },
+    { source: 'run.seed', verified: false },
+  ]);
 });
 
 test('error log and performance meter are bounded and copy their reports', () => {

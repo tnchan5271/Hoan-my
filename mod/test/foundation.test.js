@@ -77,6 +77,7 @@ test('entity registry uses canonical npc ids and bounds scanned entries', () => 
     scanned: 2,
     count: 1,
     missing_id: 0,
+    duplicate_ids: ['a'],
     truncated: true,
   });
   assert.equal(JSON.stringify(run), before);

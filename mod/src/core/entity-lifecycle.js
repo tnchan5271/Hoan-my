@@ -1,4 +1,4 @@
-import { readIdentity } from './game.js';
+import { readPlayerIdentity } from './identity.js';
 import { createEntityRegistry } from './registry.js';
 
 export function createEntityLifecycle({ eventLimit = 100, inspectLimit = 500 } = {}) {
@@ -59,7 +59,8 @@ export function createEntityLifecycle({ eventLimit = 100, inspectLimit = 500 } =
       }
     }
 
-    const nextPlayer = run.nhanVat ? readIdentity(run.nhanVat).id : null;
+    const playerIdentity = readPlayerIdentity(run);
+    const nextPlayer = playerIdentity.id;
     const previousPlayer = playerId;
     if (nextPlayer !== previousPlayer) {
       if (previousPlayer === null && nextPlayer !== null) {
@@ -81,6 +82,8 @@ export function createEntityLifecycle({ eventLimit = 100, inspectLimit = 500 } =
       ok: true,
       read_only: true,
       player_id: playerId,
+      player_identity_verified: playerIdentity.identity_verified,
+      player_identity_candidates: playerIdentity.identity_candidates,
       player_changed: previousPlayer !== nextPlayer,
       added: added.length,
       updated: updated.length,
